@@ -1,0 +1,110 @@
+@use 'vars' as *;
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px var(--pad-x);
+  z-index: 60;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+
+  &.dark {
+    .brand { color: var(--photo-fg); }
+
+    .brand-section em { color: var(--photo-fg); }
+    .brand-sep { color: rgba(239, 231, 216, 0.5); }
+
+    .lang-switch {
+      button { color: rgba(239, 231, 216, 0.5); }
+      button.active { color: var(--photo-fg); }
+      .sep { color: rgba(239, 231, 216, 0.5); }
+    }
+  }
+
+  &.diary-mode {
+    .brand,
+    .brand-section em { color: #1F3A6B; }
+
+    .brand-sep { color: rgba(31, 58, 107, 0.55); }
+
+    .lang-switch {
+      button { color: rgba(31, 58, 107, 0.55); }
+      button.active { color: #1F3A6B; }
+      .sep { color: rgba(31, 58, 107, 0.55); }
+    }
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.brand-section {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  text-transform: none;
+  letter-spacing: -0.01em;
+
+  em {
+    font-family: var(--ff-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--ink);
+  }
+}
+
+.brand-sep {
+  color: var(--ink-faint);
+  font-family: var(--ff-mono);
+  font-size: 11px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+
+  button {
+    padding: 6px 8px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    transition: color 0.2s;
+
+    &.active { color: var(--ink); }
+  }
+
+  .sep { color: var(--ink-faint); }
+}
+
+.crumb {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+
+  .arrow { color: var(--ink-faint); }
+}

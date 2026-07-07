@@ -1,0 +1,19 @@
+:root {
+  --bg: #F2EFE9;
+  --bg-warm: #ECE7DD;
+  --ink: #181614;
+  --ink-soft: #4A4540;
+  --ink-faint: #8B8580;
+  --rule: rgba(24, 22, 20, 0.10);
+  --accent: #B23C1A;
+  --photo-bg: #1A1614;
+  --photo-fg: #EFE7D8;
+
+  --ff-serif: 'Fraunces', 'Times New Roman', serif;
+  --ff-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --ff-hand: 'Reenie Beanie', cursive;
+  --ff-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --pad-x: clamp(20px, 5vw, 80px);
+  --pad-y: clamp(20px, 4vw, 56px);
+}
