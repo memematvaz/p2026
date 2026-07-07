@@ -5,19 +5,12 @@ export function mountAbout(el, { lang }, { navigate }) {
 
   el.innerHTML = `
     <section class="about-page">
-      <p class="about-kicker" style="margin-top:24px">${t.kicker}</p>
       <div class="about-grid">
-        <div class="about-portrait" role="img" aria-label="Retrato"></div>
+        <div class="about-portrait" role="img" aria-label="Retrato" style="background-image:url('imagencv.jpeg')"></div>
         <div class="about-text">
-          <h1 class="about-lede">${t.lede}</h1>
+          <h1 class="about-lede">${t.lede}<span class="about-lede-sub">${t.lede_sub}</span></h1>
           <div class="about-body">
             ${t.paragraphs.map(p => `<p>${p}</p>`).join('')}
-          </div>
-          <div class="about-section">
-            <h3>${t.currently_label}</h3>
-            <div class="body">
-              <p class="about-currently">${t.currently}</p>
-            </div>
           </div>
           <div class="about-section">
             <h3>${t.contact_label}</h3>
@@ -32,20 +25,20 @@ export function mountAbout(el, { lang }, { navigate }) {
               </ul>
             </div>
           </div>
-          <div class="about-section">
-            <h3>${t.cv_label}</h3>
+          <!-- <div class="about-section">
+            <h3>\${t.cv_label}</h3>
             <div class="body">
               <ul class="cv-list">
-                ${t.cv.map(row => `
+                \${t.cv.map(row => \`
                   <li class="cv-row">
-                    <span class="years">${row.years}</span>
-                    <span class="role">${row.role}</span>
-                    <span class="org">${row.org}</span>
+                    <span class="years">\${row.years}</span>
+                    <span class="role">\${row.role}</span>
+                    <span class="org">\${row.org}</span>
                   </li>
-                `).join('')}
+                \`).join('')}
               </ul>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
     </section>

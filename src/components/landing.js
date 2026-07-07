@@ -1,12 +1,4 @@
 import { I18N } from '../i18n.js'
-import { createCursorFollower } from '../utils/cursor.js'
-
-const PALETTE = [
-  { bg: '#C8B8A0', label: 'visual / data' },
-  { bg: '#A89B82', label: 'photo / portrait' },
-  { bg: '#7A6E5B', label: 'diary / notes' },
-  { bg: '#D4C9B5', label: 'about' },
-]
 
 export function mountLanding(el, { lang }, { navigate }) {
   const t = I18N[lang]
@@ -29,29 +21,15 @@ export function mountLanding(el, { lang }, { navigate }) {
         <div class="col" style="text-align:center">${t.landing_foot.mid}</div>
         <div class="col" style="text-align:right">${t.landing_foot.right}</div>
       </footer>
-
-      <div id="landing-cursor" class="cursor-image" aria-hidden="true">
-        <div class="placeholder" id="cursor-label"></div>
-      </div>
     </section>
   `
 
   const list = el.querySelector('#landing-list')
   const items = el.querySelectorAll('.landing-item')
-  const cursorEl = el.querySelector('#landing-cursor')
-  const cursorLabel = el.querySelector('#cursor-label')
-
-  const follower = createCursorFollower(cursorEl)
 
   const setHovered = (idx) => {
     list.classList.toggle('is-hovering', idx !== null)
     items.forEach((item, i) => item.classList.toggle('is-hovered', i === idx))
-    cursorEl.classList.toggle('is-visible', idx !== null)
-    follower.setHovered(idx !== null)
-    if (idx !== null) {
-      cursorEl.style.background = PALETTE[idx].bg
-      cursorLabel.textContent = PALETTE[idx].label
-    }
   }
 
   items.forEach(item => {
@@ -67,5 +45,5 @@ export function mountLanding(el, { lang }, { navigate }) {
     })
   })
 
-  return () => follower.destroy()
+  return () => {}
 }

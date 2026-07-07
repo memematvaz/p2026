@@ -15,32 +15,6 @@
   > * {
     pointer-events: auto;
   }
-
-  &.dark {
-    .brand { color: var(--photo-fg); }
-
-    .brand-section em { color: var(--photo-fg); }
-    .brand-sep { color: rgba(239, 231, 216, 0.5); }
-
-    .lang-switch {
-      button { color: rgba(239, 231, 216, 0.5); }
-      button.active { color: var(--photo-fg); }
-      .sep { color: rgba(239, 231, 216, 0.5); }
-    }
-  }
-
-  &.diary-mode {
-    .brand,
-    .brand-section em { color: #1F3A6B; }
-
-    .brand-sep { color: rgba(31, 58, 107, 0.55); }
-
-    .lang-switch {
-      button { color: rgba(31, 58, 107, 0.55); }
-      button.active { color: #1F3A6B; }
-      .sep { color: rgba(31, 58, 107, 0.55); }
-    }
-  }
 }
 
 .brand {

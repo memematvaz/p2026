@@ -3,12 +3,9 @@ import { detectLang, persistLang } from './i18n.js'
 import { mountTopbar } from './components/topbar.js'
 import { mountLanding } from './components/landing.js'
 import { mountWork } from './components/work.js'
-import { mountPhoto } from './components/photo.js'
-import { mountDiary } from './components/diary.js'
 import { mountAbout } from './components/about.js'
-import { mountPhotoLain } from './components/photo-lain.js'
 
-const ROUTES = ['visual', 'photo', 'diary', 'about']
+const ROUTES = ['visual', 'about']
 
 function parseRoute() {
   const h = location.hash.replace('#/', '')
@@ -62,9 +59,6 @@ function render() {
   switch (state.route) {
     case 'home':    cleanupPage = mountLanding(pageMount, state, { navigate, changeLang }); break
     case 'visual':  cleanupPage = mountWork(pageMount, state, { navigate, changeLang }); break
-    case 'photo':          cleanupPage = mountPhoto(pageMount, state, { navigate, changeLang }); break
-    case 'photo/the-lain': cleanupPage = mountPhotoLain(pageMount, state, { navigate, changeLang }); break
-    case 'diary':          cleanupPage = mountDiary(pageMount, state, { navigate, changeLang }); break
     case 'about':   cleanupPage = mountAbout(pageMount, state, { navigate, changeLang }); break
   }
 }

@@ -3,15 +3,13 @@ import { I18N } from '../i18n.js'
 export function mountTopbar(el, { lang, route }, { navigate, changeLang }) {
   const t = I18N[lang]
   const baseRoute = route.split('/')[0]
-  const isDark = baseRoute === 'photo'
-  const isDiary = route === 'diary'
 
   const sectionTitle = route !== 'home'
     ? (t.sections.find(s => s.id === baseRoute)?.title ?? null)
     : null
 
   el.innerHTML = `
-    <header class="topbar${isDark ? ' dark' : ''}${isDiary ? ' diary-mode' : ''}">
+    <header class="topbar">
       <a class="brand" href="#/" id="brand-link">
         <span>María Mateo</span>
         ${sectionTitle ? `
